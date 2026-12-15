@@ -28,12 +28,8 @@ img{max-width:100%;display:block}
 a{color:var(--red);text-decoration:none}
 a:hover{text-decoration:underline}
 
-/* AFFILIATE BAR */
-.aff-bar{background:var(--navy-d);color:rgba(255,255,255,.7);font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.05em;text-align:center;padding:9px 20px;position:sticky;top:0;z-index:200}
-.aff-bar a{color:var(--gold-l);text-decoration:none}
-
 /* NAV */
-nav{background:var(--navy);position:sticky;top:34px;z-index:199;box-shadow:0 3px 24px rgba(0,0,0,.25)}
+nav{background:var(--navy);position:sticky;top:0;z-index:199;box-shadow:0 3px 24px rgba(0,0,0,.25)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:62px}
 .nav-brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.12em;color:#fff;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
 .nav-brand .brand-main{color:#fff}
@@ -124,32 +120,6 @@ section{padding:88px 5vw}
 .btn-etsy{display:flex;align-items:center;justify-content:center;gap:8px;background:#F56400;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:var(--r);width:100%;transition:background .2s,transform .15s}
 .btn-etsy:hover{background:#d95800;transform:translateY(-1px);text-decoration:none}
 
-/* RESOURCES */
-#resources{background:var(--warm)}
-.resources-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;padding-bottom:24px;border-bottom:2px solid var(--warm-d)}
-.res-nav-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:#fff;border:2px solid transparent;padding:9px 18px;border-radius:30px;cursor:pointer;transition:all .2s;white-space:nowrap}
-.res-nav-btn:hover,.res-nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.resource-category{display:none;width:100%}
-.resource-category.active{display:block;width:100%}
-.cat-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid rgba(26,58,92,.12)}
-.cat-icon{font-size:1.6rem}
-.cat-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.16em;color:var(--navy);text-transform:uppercase}
-.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.product-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
-.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.product-img-wrap{background:#f0ece6;height:165px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.product-img-wrap img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s}
-.product-card:hover .product-img-wrap img{transform:scale(1.06)}
-.img-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;background:var(--navy);color:rgba(255,255,255,0.3);font-family:"Barlow Condensed",sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:16px}
-.img-placeholder .ph-icon{font-size:2.2rem;opacity:.35}
-.product-body{padding:16px;flex:1;display:flex;flex-direction:column}
-.product-tag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-.product-name{font-family:'Source Serif 4',serif;font-weight:600;font-size:.9rem;color:var(--navy);margin-bottom:6px;line-height:1.4}
-.product-desc{font-size:.8rem;color:var(--muted);line-height:1.62;flex:1;margin-bottom:14px}
-.product-link{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--navy);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 14px;border-radius:var(--r);transition:background .2s}
-.product-link:hover{background:var(--red);text-decoration:none}
-.affiliate-note{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:32px;padding:14px 20px;background:rgba(26,58,92,.05);border-radius:var(--r);border-left:3px solid var(--navy)}
-
 /* ABOUT */
 #about{background:var(--cream)}
 .about-grid{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start;margin-top:48px}
@@ -211,10 +181,7 @@ footer a:hover{text-decoration:underline}
 </head>
 <body>
 
-<div class="aff-bar">
-  As an Amazon Associate, I earn from qualifying purchases &mdash;
-  <a href="#resources">see recommended products</a>, chosen for genuine preparedness value.
-</div>
+
 
 <nav>
   <div class="nav-inner">
@@ -225,7 +192,7 @@ footer a:hover{text-decoration:underline}
     <ul class="nav-links">
       <li><a href="#why">Why This Book</a></li>
       <li><a href="#get-book">Get the Book</a></li>
-      <li><a href="#resources">Supplies</a></li>
+      
       <li><a href="#about">About</a></li>
       <li><a href="#newsletter">Updates</a></li>
       <li><a href="/protectyourfamily/blog.html" class="blog">Blog</a></li>
@@ -236,14 +203,14 @@ footer a:hover{text-decoration:underline}
 <section class="hero">
   <div class="hero-bg-grid"></div>
   <div class="hero-text">
-    <div class="hero-eyebrow">New Release 2025</div>
+    <div class="hero-eyebrow">Practical Household Preparedness</div>
     <div class="hero-title-main">Protect Your Family</div>
     <div class="hero-title-sub">The Practical Home Preparedness Guide</div>
     <div class="hero-tagline">When Cyberattacks Bring Daily Life to a Halt</div>
     <p class="hero-desc">Power cuts. Dry taps. ATMs offline. Empty shelves. A decade inside the cybersecurity industry and daily life in Israel, where preparedness is second nature, shaped every page of this guide.</p>
     <div class="hero-ctas">
-      <a href="https://amazon.com" class="btn-primary" target="_blank" rel="noopener">&#128722; Buy on Amazon &mdash; $14.99</a>
-      <a href="#resources" class="btn-secondary">&#9660; Recommended Supplies</a>
+      <a href="https://www.amazon.com/dp/B0HCGXSVR7" class="btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>
+      <a href="#why" class="btn-secondary">Explore the Guide</a>
     </div>
   </div>
   <div class="hero-visual">
@@ -283,7 +250,7 @@ footer a:hover{text-decoration:underline}
   <div class="trust-item"><span class="trust-dot"></span> 15,500 Words of Practical Guidance</div>
   <div class="trust-item"><span class="trust-dot"></span> 8 Chapters + 90-Day Action Plan</div>
   <div class="trust-item"><span class="trust-dot"></span> Cybersecurity Industry Expertise</div>
-  <div class="trust-item"><span class="trust-dot"></span> Kindle &amp; Paperback</div>
+  <div class="trust-item"><span class="trust-dot"></span> Kindle Ebook</div>
 </div>
 
 <section id="why">
@@ -392,221 +359,19 @@ footer a:hover{text-decoration:underline}
 <section id="get-book">
   <div class="section-wrap">
     <div class="section-label">Get the Book</div>
-    <h2 class="section-title">Choose Your Format</h2>
-    <p class="section-body">Available in Kindle ebook, paperback, and as a bundle with the printable preparedness checklist.</p>
-    <div class="book-options">
-      <div class="book-option reveal">
-        <div class="option-format">Kindle Ebook</div>
-        <div class="option-price">$9.95</div>
-        <div class="option-desc">Instant download. Read on any device. Clickable product links throughout.</div>
-        <a href="https://www.amazon.com/dp/B0HCGXSVR7/ref=sr_1_4?dib=eyJ2IjoiMSJ9.Ef0HlK0nMRTy4jnOP3TDGlTnamP757ok1lKXH9QaugDIc8PcHy724At1R1GgCgya.PQx5xLDYgQ89d0QucnSfimMX0HkmND1_GvsVPGvDp10&dib_tag=se&qid=1785578066&refinements=p_27%3APatricia+de+Hemricourt&s=digital-text&sr=1-4" class="btn-az" target="_blank" rel="noopener sponsored">&#128722; Buy on Amazon</a>
-      </div>
+    <h2 class="section-title">Get Your Copy</h2>
+    <p class="section-body">Available on Amazon as a Kindle ebook.</p>
+    <div class="book-options" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <div class="book-option featured reveal">
-        <div class="option-badge">Most Popular</div>
-        <div class="option-format">Paperback</div>
-        <div class="option-price">Coming Soon</div>
-        <div class="option-desc">Print edition. Keep it in your emergency kit. Full color cover.</div>
-        <a href="https://amazon.com" class="btn-az" target="_blank" rel="noopener sponsored">&#128722; Buy on Amazon</a>
-      </div>
-      <div class="book-option reveal">
-        <div class="option-format">Ebook + Checklist</div>
-        <div class="option-price">Coming Soon</div>
-        <div class="option-desc">Ebook plus the full printable preparedness checklist PDF. Print and laminate.</div>
-        <a href="https://etsy.com" class="btn-etsy" target="_blank" rel="noopener">&#127968; Get the Bundle</a>
+        <div class="option-format">Kindle Ebook</div>
+        <div class="option-desc">Read on your Kindle or the free Kindle app. Practical guidance and a 90-day household preparedness plan.</div>
+        <a href="https://www.amazon.com/dp/B0HCGXSVR7" class="btn-az" target="_blank" rel="noopener">Buy on Amazon</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="resources">
-  <div class="section-wrap">
-    <div class="section-label">Recommended Supplies</div>
-    <h2 class="section-title">Everything the Book Recommends</h2>
-    <p class="section-body" style="margin-bottom:36px">Every product is specifically recommended in the book. Select a category below.</p>
 
-    <div class="resources-nav">
-      <button class="res-nav-btn active" onclick="showCat('power', this)">&#9889; Power &amp; Charging</button>
-      <button class="res-nav-btn" onclick="showCat('water', this)">&#128167; Water Filtration &amp; Storage</button>
-      <button class="res-nav-btn" onclick="showCat('comms', this)">&#128251; Communications</button>
-      <button class="res-nav-btn" onclick="showCat('cooking', this)">&#128293; Cooking Without Power</button>
-      <button class="res-nav-btn" onclick="showCat('medical', this)">&#10133; Health &amp; Medical</button>
-    </div>
-
-    <!-- POWER -->
-    <div class="resource-category active" id="cat-power">
-      <div class="cat-header"><span class="cat-icon">&#9889;</span><span class="cat-title">Power &amp; Charging</span></div>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <img src="https://melusine1507.github.io/protectyourfamily/power-station.jpg" alt="Portable Power Station" loading="lazy">
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Power</div>
-            <div class="product-name">Portable Power Station (500Wh+)</div>
-            <div class="product-desc">Jackery, EcoFlow, or Anker. Charges medical devices, phones, and lamps silently indoors. Keep at 80% charge at all times.</div>
-            <a href="https://amzn.to/4f2MWHt" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <img src="https://melusine1507.github.io/protectyourfamily/power-bank.jpg" alt="USB Power Bank" loading="lazy">
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Power</div>
-            <div class="product-name">USB Power Bank (20,000mAh+)</div>
-            <div class="product-desc">Keep two charged at all times. Phones, hearing aids, and small devices stay alive when the grid does not.</div>
-            <a href="https://amzn.to/49iRYvP" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <img src="https://melusine1507.github.io/protectyourfamily/led-lantern.jpg" alt="Rechargeable LED Lantern" loading="lazy">
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Power / Light</div>
-            <div class="product-name">Rechargeable LED Lantern</div>
-            <div class="product-desc">Warm diffuse light for reading and board games. Many models double as phone chargers. Keep two per household.</div>
-            <a href="https://www.amazon.com/Glocusent-Camping-Brightness-Rechargeable-Emergency/dp/B0FL22QSGP?tag=protectyou0f0-20" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <!-- TO ADD A PRODUCT: copy one product-card block above and paste here -->
-      </div>
-    </div>
-
-    <!-- WATER -->
-    <div class="resource-category" id="cat-water">
-      <div class="cat-header"><span class="cat-icon">&#128167;</span><span class="cat-title">Water Filtration &amp; Storage</span></div>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Gravity Water Filter</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Water</div>
-            <div class="product-name">Gravity-Fed Water Filter (Berkey)</div>
-            <div class="product-desc">Filters tap water to drinking standards without electricity. Removes bacteria, viruses, heavy metals, and chlorine.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Personal Water Filter</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Water</div>
-            <div class="product-name">Personal Filter (LifeStraw / Sawyer)</div>
-            <div class="product-desc">Compact backup filter. Works at point of use. Essential for go-bags and portable preparedness.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>WaterBOB</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Water Storage</div>
-            <div class="product-name">WaterBOB Bathtub Bladder</div>
-            <div class="product-desc">Stores 65&ndash;100 gallons of clean water inside your bathtub. Fill immediately when a disruption is announced.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <!-- TO ADD A PRODUCT: copy one product-card block above and paste here -->
-      </div>
-    </div>
-
-    <!-- COMMUNICATIONS -->
-    <div class="resource-category" id="cat-comms">
-      <div class="cat-header"><span class="cat-icon">&#128251;</span><span class="cat-title">Communications</span></div>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Hand-Crank Emergency Radio</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Communications</div>
-            <div class="product-name">Hand-Crank NOAA Emergency Radio</div>
-            <div class="product-desc">Midland ER310 or Kaito KA500. Solar + hand-crank. NOAA broadcasts never depend on internet. Under $60.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <!-- TO ADD A PRODUCT: copy one product-card block above and paste here -->
-      </div>
-    </div>
-
-    <!-- COOKING -->
-    <div class="resource-category" id="cat-cooking">
-      <div class="cat-header"><span class="cat-icon">&#128293;</span><span class="cat-title">Cooking Without Power</span></div>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Portable Butane Burner</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Cooking</div>
-            <div class="product-name">Portable Butane Gas Burner</div>
-            <div class="product-desc">$25&ndash;$60. No home gas connection required. Safe near an open window. Stock 10&ndash;15 canisters.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Freezer Cold Packs</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Food Safety</div>
-            <div class="product-name">Freezer Cold Packs (Large)</div>
-            <div class="product-desc">Keep 6&ndash;10 in your freezer. Extend safe freezer temperatures by hours in a power outage.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>Camping Cooler</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Food Safety</div>
-            <div class="product-name">High-Quality Camping Cooler</div>
-            <div class="product-desc">With cold packs, keeps perishables safe for 3&ndash;5 days. Your refrigerator replacement during extended outages.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <!-- TO ADD A PRODUCT: copy one product-card block above and paste here -->
-      </div>
-    </div>
-
-    <!-- MEDICAL -->
-    <div class="resource-category" id="cat-medical">
-      <div class="cat-header"><span class="cat-icon">&#10133;</span><span class="cat-title">Health &amp; Medical</span></div>
-      <div class="products-grid">
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>First Aid Kit</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Medical</div>
-            <div class="product-name">Comprehensive First Aid Kit</div>
-            <div class="product-desc">Bandages, antiseptic, gauze, gloves, thermometer, and OTC medications. Includes a printed first aid manual.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <div class="img-placeholder"><span class="ph-icon">&#128722;</span><span>FRIO Insulin Cooling Wallet</span><span style="font-size:.6rem;opacity:.6;margin-top:4px">Image coming soon</span></div>
-          </div>
-          <div class="product-body">
-            <div class="product-tag">Medical</div>
-            <div class="product-name">FRIO Insulin Cooling Wallet</div>
-            <div class="product-desc">Keeps insulin at safe temperatures for 45+ hours using only water activation. No electricity required. ~$20.</div>
-            <a href="https://amazon.com" class="product-link" target="_blank" rel="noopener sponsored">View on Amazon &#8599;</a>
-          </div>
-        </div>
-        <!-- TO ADD A PRODUCT: copy one product-card block above and paste here -->
-      </div>
-    </div>
-
-    <p class="affiliate-note">&#9432; As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. Every product listed here is specifically recommended in <em>The Practical Home Preparedness Guide</em> based on genuine household preparedness value.</p>
-  </div>
-</section>
 
 <section id="about">
   <div class="section-wrap">
@@ -637,7 +402,7 @@ footer a:hover{text-decoration:underline}
   <div class="section-wrap">
     <div class="section-label">Stay Informed</div>
     <h2 class="section-title">New Threats. New Preparations.<br>Free Updates.</h2>
-    <p class="section-body">The threat landscape changes. When significant new vulnerabilities emerge or new preparedness products appear, subscribers hear first.</p>
+    <p class="section-body">Receive updates on household preparedness, infrastructure disruptions and practical ways to protect your family.</p>
     <form class="nl-form" action="https://protectyourfamilyguide.us2.list-manage.com/subscribe/post?u=8a0d7fffd7641b157b106f2b4&id=0a7e28a944&f_id=004b0ce0f0" method="post" target="_blank">
       <input type="email" name="EMAIL" placeholder="Your email address" required>
       <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_8a0d7fffd7641b157b106f2b4_0a7e28a944" tabindex="-1" value="">
@@ -651,24 +416,17 @@ footer a:hover{text-decoration:underline}
 <footer>
   <div>
     <div class="footer-brand">Protect Your Family <span>| The Practical Home Preparedness Guide</span></div>
-    <div>By Patricia de Hemricourt &mdash; <a href="https://amazon.com" target="_blank" rel="noopener">Available on Amazon</a></div>
-    <div style="margin-top:8px">As an Amazon Associate, I earn from qualifying purchases. &copy; 2025 Patricia de Hemricourt. All rights reserved.</div>
+    <div>By Patricia de Hemricourt &mdash; <a href="https://www.amazon.com/dp/B0HCGXSVR7" target="_blank" rel="noopener">Available on Amazon</a></div>
+    <div style="margin-top:8px">&copy; 2025 Patricia de Hemricourt. All rights reserved.</div>
   </div>
   <div class="footer-right">
-    <div><a href="#why">Why This Book</a> &middot; <a href="#get-book">Get the Book</a> &middot; <a href="#resources">Supplies</a> &middot; <a href="#about">About</a> &middot; <a href="/protectyourfamily/blog.html">Blog</a></div>
+    <div><a href="#why">Why This Book</a> &middot; <a href="#get-book">Get the Book</a> &middot; <a href="#about">About</a> &middot; <a href="/protectyourfamily/blog.html">Blog</a></div>
     <div style="margin-top:8px"><a href="https://protectyourfamilyguide.com">protectyourfamilyguide.com</a></div>
   </div>
 </footer>
 
 <script>
-function showCat(id, btn) {
-  var cats = document.querySelectorAll('.resource-category');
-  var btns = document.querySelectorAll('.res-nav-btn');
-  for (var i = 0; i < cats.length; i++) cats[i].classList.remove('active');
-  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-  document.getElementById('cat-' + id).classList.add('active');
-  btn.classList.add('active');
-}
+
 
 var reveals = document.querySelectorAll('.reveal');
 var observer = new IntersectionObserver(function(entries) {
