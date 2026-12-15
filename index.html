@@ -156,7 +156,7 @@ footer a:hover{text-decoration:underline}
 .footer-right{text-align:right}
 
 /* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .resource-category.active{animation:fadeUp .3s ease both}
@@ -181,6 +181,18 @@ footer a:hover{text-decoration:underline}
   .nl-form input[type=email]{min-width:0;width:100%}
   .resources-nav{justify-content:center}
 }
+@media(max-width:480px){
+  .nav-inner{justify-content:center;text-align:center}
+  .nav-links{justify-content:center}
+  .hero{gap:30px;padding-top:40px}
+  .hero-title-main{font-size:2.2rem}
+  .book-mockup{width:min(220px,80vw)}
+  .nl-form button{width:100%}
+  section{padding:60px 5vw}
+  .about-accent{right:0}
+}
+section[id]{scroll-margin-top:120px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -199,7 +211,7 @@ footer a:hover{text-decoration:underline}
       
       <li><a href="#about">About</a></li>
       <li><a href="#newsletter">Updates</a></li>
-      <li><a href="/protectyourfamily/blog.html" class="blog">Blog</a></li>
+
     </ul>
   </div>
 </nav>
@@ -262,7 +274,7 @@ footer a:hover{text-decoration:underline}
     <div class="why-intro reveal">
       <div class="section-label">Why This Book Exists</div>
       <h2 class="section-title">Six Systems. Six Threats.<br>One Practical Plan.</h2>
-      <p class="section-body">Each card below pairs a documented real-world attack (marked in red on the left) with the specific household preparation that addresses it (marked in gold on the right).</p>
+      <p class="section-body">Each example connects an infrastructure disruption or threat with practical steps your household can take to prepare.</p>
     </div>
     <div class="why-pairs">
 
@@ -424,7 +436,7 @@ footer a:hover{text-decoration:underline}
     <div style="margin-top:8px">&copy; 2026 Patricia de Hemricourt. All rights reserved.</div>
   </div>
   <div class="footer-right">
-    <div><a href="#why">Why This Book</a> &middot; <a href="#get-book">Get the Book</a> &middot; <a href="#about">About</a> &middot; <a href="/protectyourfamily/blog.html">Blog</a></div>
+    <div><a href="#why">Why This Book</a> &middot; <a href="#get-book">Get the Book</a> &middot; <a href="#about">About</a> &middot; <a href="#newsletter">Updates</a></div>
     <div style="margin-top:8px"><a href="https://protectyourfamilyguide.com">protectyourfamilyguide.com</a></div>
   </div>
 </footer>
@@ -433,6 +445,7 @@ footer a:hover{text-decoration:underline}
 
 
 var reveals = document.querySelectorAll('.reveal');
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 var observer = new IntersectionObserver(function(entries) {
   entries.forEach(function(entry, i) {
     if (entry.isIntersecting) {
@@ -442,6 +455,7 @@ var observer = new IntersectionObserver(function(entries) {
   });
 }, { threshold: 0.08 });
 reveals.forEach(function(el) { observer.observe(el); });
+}
 </script>
 
 </body>
