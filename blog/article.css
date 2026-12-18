@@ -1,0 +1,13 @@
+body { overflow-x:clip }
+.reading { max-width:1080px; display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:clamp(32px,5vw,72px); align-items:start; overflow-wrap:anywhere }
+.reading article { font-size:1.08rem }
+.reading article a { text-decoration:underline; text-underline-offset:3px }
+.reading article .byline { font: .94rem/1.6 Arial,sans-serif; color:var(--muted) }
+.guide { background:white; border-top:4px solid var(--gold); border-radius:6px; box-shadow:var(--shadow-sm); padding:22px; text-align:center; line-height:1.5; color:var(--navy) }
+.guide img { width:154px; height:auto; margin:0 auto 18px; box-shadow:0 5px 12px #14243733 }
+.guide p { margin:14px 0; font-size:.98rem }
+.guide h2 { font-size:1.22rem; line-height:1.25 }
+.guide .btn-az { letter-spacing:.05em; padding:13px 8px }
+@media(min-width:901px) and (min-height:680px) { .guide { position:sticky; top:88px } }
+@media(max-width:900px) { .reading { grid-template-columns:minmax(0,1fr); max-width:760px } .guide { width:min(100%,365px); margin:auto } .guide img { width:115px } }
+@media print { .guide { display:none } .reading { display:block } }
