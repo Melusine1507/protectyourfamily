@@ -1,0 +1,1 @@
+document.addEventListener('click',async function(e){const b=e.target.closest('[data-copy-article]');if(!b)return;const url=b.dataset.copyArticle;try{await navigator.clipboard.writeText(url);b.querySelector('span').textContent='Copied!';setTimeout(()=>b.querySelector('span').textContent='Copy link',2500)}catch(err){window.prompt('Copy this article link:',url)}});
