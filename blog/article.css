@@ -11,3 +11,9 @@ body { overflow-x:clip }
 @media(min-width:901px) and (min-height:680px) { .guide { position:sticky; top:88px } }
 @media(max-width:900px) { .reading { grid-template-columns:minmax(0,1fr); max-width:760px } .guide { width:min(100%,365px); margin:auto } .guide img { width:115px } }
 @media print { .guide { display:none } .reading { display:block } }
+
+.article-share { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 18px; font: .82rem/1.5 Arial,sans-serif; color:var(--muted) }
+.article-share a,.article-share button { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--warm-d); border-radius:4px; padding:5px 8px; color:var(--navy); background:transparent; font:inherit; cursor:pointer; text-decoration:none!important }
+.article-share a:hover,.article-share button:hover { background:var(--warm) }
+.article-share svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+@media print { .article-share { display:none } }
