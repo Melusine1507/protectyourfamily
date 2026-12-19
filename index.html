@@ -180,6 +180,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .about-accent{position:relative;bottom:auto;right:auto;margin-top:12px;display:inline-block}
 @media(max-width:480px){.actual-cover{width:min(220px,80vw)}}
 .book-option{display:flex;flex-direction:column}.book-option .btn-az{margin-top:auto}.hero-ku{color:var(--gold-l);font-size:.9rem;margin-top:14px}
+.pair-threat-title a{color:inherit;text-decoration:underline;text-underline-offset:3px}.pair-threat-title a:hover{color:var(--red)}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <script defer src="/analytics-consent.js?v=2"></script>
@@ -221,101 +222,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="section-wrap">
     <div class="why-intro reveal">
       <div class="section-label">Why This Book Exists</div>
-      <h2 class="section-title">Six Systems. Six Threats.<br>One Practical Plan.</h2>
-      <p class="section-body">What happens to dinner when the refrigerator stops running, or to your grocery budget when you can’t pay by card? Each example pairs a disruption with steps you can take at home. Find more <a href="blog/practical-preparedness.html">household preparedness guides</a> on the blog.</p>
+      <h2 class="section-title">Six Recent Cyberattacks.<br>One Practical Plan.</h2>
+      <p class="section-body">These six recent attacks show how disruptions to essential services affect everyday life. Each example links to a documented incident and practical steps you can take at home. Explore more <a href="blog/cyberattack-consequences.html">real-world consequences</a> and <a href="blog/practical-preparedness.html">household preparedness guides</a>.</p>
     </div>
     <div class="why-pairs">
-
+      {% assign recent_threats = site.pages | where: "pyf_home_threat", true | sort: "pyf_threat_date" | reverse %}
+      {% for threat in recent_threats limit:6 %}
       <div class="why-pair reveal">
         <div class="pair-threat">
           <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">May 2021 &mdash; Colonial Pipeline</div>
-          <div class="pair-threat-title">East Coast Gas Stations Run Dry</div>
-          <div class="pair-threat-text">A single stolen password shut down the pipeline supplying 45% of East Coast fuel. Stations emptied in days. Families filled plastic bags with gasoline.</div>
+          <div class="pair-threat-year">{{ threat.pyf_threat_location | escape }}</div>
+          <div class="pair-threat-title"><a href="{{ threat.url | relative_url }}">{{ threat.pyf_threat_title | escape }}</a></div>
+          <div class="pair-threat-text">{{ threat.pyf_threat_text | escape }}</div>
         </div>
         <div class="pair-divider"></div>
         <div class="pair-solution">
           <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Power &amp; Heat Management</div>
-          <div class="pair-solution-text">Portable power stations, rechargeable lighting, and passive cooling and heating techniques that require no electricity and no fuel.</div>
+          <div class="pair-solution-title">{{ threat.pyf_preparation_title | escape }}</div>
+          <div class="pair-solution-text">{{ threat.pyf_preparation_text | escape }}</div>
         </div>
       </div>
-
-      <div class="why-pair reveal">
-        <div class="pair-threat">
-          <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">February 2021 &mdash; Oldsmar, Florida</div>
-          <div class="pair-threat-title">Water Treatment Plant Attacked</div>
-          <div class="pair-threat-text">A reported incident at a water treatment facility highlighted the importance of preparing for water supply disruptions.</div>
-        </div>
-        <div class="pair-divider"></div>
-        <div class="pair-solution">
-          <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Water Security</div>
-          <div class="pair-solution-text">Stored drinking water, conservation and treatment methods appropriate to official water safety advisories.</div>
-        </div>
-      </div>
-
-      <div class="why-pair reveal">
-        <div class="pair-threat">
-          <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">October 2016 &mdash; Dyn DNS Attack</div>
-          <div class="pair-threat-title">East Coast Internet Goes Dark</div>
-          <div class="pair-threat-text">Three college students used a botnet of home devices to take down Twitter, Netflix, CNN, and thousands of sites for most of a day.</div>
-        </div>
-        <div class="pair-divider"></div>
-        <div class="pair-solution">
-          <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Communications Backup</div>
-          <div class="pair-solution-text">A hand-crank NOAA emergency radio and a written family communication plan that works when every digital channel is offline.</div>
-        </div>
-      </div>
-
-      <div class="why-pair reveal">
-        <div class="pair-threat">
-          <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">2012 &mdash; Operation Ababil</div>
-          <div class="pair-threat-title">46 US Banks Targeted Simultaneously</div>
-          <div class="pair-threat-text">Iranian state actors disrupted online banking for millions of customers at JPMorgan, Bank of America, Wells Fargo, and dozens of other institutions.</div>
-        </div>
-        <div class="pair-divider"></div>
-        <div class="pair-solution">
-          <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Financial Resilience</div>
-          <div class="pair-solution-text">A one-week cash reserve in small bills, financial documentation, and a clear plan for when every card terminal and ATM is offline.</div>
-        </div>
-      </div>
-
-      <div class="why-pair reveal">
-        <div class="pair-threat">
-          <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">February 2024 &mdash; Change Healthcare</div>
-          <div class="pair-threat-title">Prescription Dispensing Nationwide Disrupted</div>
-          <div class="pair-threat-text">A single cyberattack disrupted pharmacy systems across the US for weeks. Patients with chronic conditions could not fill life-sustaining prescriptions.</div>
-        </div>
-        <div class="pair-divider"></div>
-        <div class="pair-solution">
-          <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Health &amp; Medication</div>
-          <div class="pair-solution-text">Discuss emergency medication supplies and safe storage with your pharmacist, and prepare basic first aid supplies.</div>
-        </div>
-      </div>
-
-      <div class="why-pair reveal">
-        <div class="pair-threat">
-          <div class="pair-threat-label">The Threat</div>
-          <div class="pair-threat-year">2024 &mdash; Volt Typhoon</div>
-          <div class="pair-threat-title">Chinese Hackers Pre-Positioned in US Grid</div>
-          <div class="pair-threat-text">CISA confirmed Chinese state-sponsored hackers had embedded themselves inside US energy and transportation infrastructure in preparation for a future attack.</div>
-        </div>
-        <div class="pair-divider"></div>
-        <div class="pair-solution">
-          <div class="pair-solution-label">Your Preparation</div>
-          <div class="pair-solution-title">Food, Cooking &amp; Transport</div>
-          <div class="pair-solution-text">A seven-day food buffer, safe emergency cooking options, alternative transportation and a phased 90-day plan.</div>
-        </div>
-      </div>
-
+      {% endfor %}
     </div>
   </div>
 </section>
