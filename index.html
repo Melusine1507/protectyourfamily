@@ -38,7 +38,7 @@ nav{background:var(--navy);position:sticky;top:0;z-index:199;box-shadow:0 3px 24
 .nav-brand .brand-sub{color:var(--gold);font-size:.65rem;letter-spacing:.18em}
 .nav-links{display:flex;gap:0;list-style:none}
 .nav-links a{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.1em;color:rgba(255,255,255,.75);text-decoration:none;text-transform:uppercase;padding:8px 14px;transition:color .2s,background .2s;border-radius:3px}
-.nav-links a:hover,.nav-links a.blog{color:var(--gold);text-decoration:none}
+.nav-links a:hover,.nav-links a:focus-visible,.nav-links a[aria-current]{color:var(--gold);text-decoration:none}
 
 /* HERO */
 .hero{background:var(--navy);position:relative;overflow:hidden;padding:90px 5vw 110px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;min-height:90vh}
@@ -217,7 +217,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><a href="#why">Why This Book</a></li>
       <li><a href="#get-book">Get the Book</a></li>
       
-      <li><a href="blog/index.html" class="blog">Blog</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#newsletter">Updates</a></li>
 
@@ -438,6 +438,42 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <script>
 
+
+// Highlight only the visible homepage section.
+var menuLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+var menuSections = menuLinks.map(function(link) {
+  return document.getElementById(link.getAttribute('href').slice(1));
+});
+var navBar = document.querySelector('nav');
+var menuFrame = false;
+function updateMenu() {
+  menuFrame = false;
+  var active = -1;
+  var boundary = Math.max(navBar.getBoundingClientRect().bottom + 24, 124);
+  menuSections.forEach(function(section, i) {
+    if (section && section.getBoundingClientRect().top <= boundary) active = i;
+  });
+  var last = menuSections[menuSections.length - 1];
+  if (last && last.getBoundingClientRect().top < window.innerHeight &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    active = menuSections.length - 1;
+  }
+  menuLinks.forEach(function(link, i) {
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function queueMenuUpdate() {
+  if (!menuFrame) {
+    menuFrame = true;
+    requestAnimationFrame(updateMenu);
+  }
+}
+window.addEventListener('scroll', queueMenuUpdate, { passive: true });
+window.addEventListener('resize', queueMenuUpdate);
+window.addEventListener('hashchange', queueMenuUpdate);
+window.addEventListener('load', queueMenuUpdate);
+updateMenu();
 
 var reveals = document.querySelectorAll('.reveal');
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
