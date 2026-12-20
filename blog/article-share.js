@@ -61,3 +61,45 @@
     }
   });
 })();
+
+/* Start the desktop sticky book panel alongside the article's lead picture. */
+(() => {
+  function alignBookPanels() {
+    document.querySelectorAll('.reading').forEach(reading => {
+      const article = reading.querySelector(':scope > article');
+      const guide = reading.querySelector(':scope > .guide');
+      const leadImage = article?.querySelector(':scope > figure img');
+      if (!guide || !leadImage) return;
+
+      // A full-height grid rail preserves the sticky panel's scrolling range.
+      const rail = document.createElement('div');
+      rail.className = 'guide-rail';
+      guide.before(rail);
+      rail.appendChild(guide);
+
+      let lastOffset = -1;
+      function align() {
+        const offset = Math.max(0, leadImage.getBoundingClientRect().top -
+          reading.getBoundingClientRect().top);
+        if (offset === lastOffset) return;
+        rail.style.setProperty('--lead-image-offset', offset + 'px');
+        lastOffset = offset;
+      }
+      align();
+      window.addEventListener('resize', align, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(align);
+        observer.observe(article);
+        // Header wrapping can move the lead image without changing its size.
+        for (const child of article.children) {
+          observer.observe(child);
+          if (child.contains(leadImage)) break;
+        }
+      }
+      if (document.fonts) document.fonts.ready.then(align);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', alignBookPanels, { once: true });
+  } else alignBookPanels();
+})();
