@@ -49,3 +49,12 @@ footer a:hover{text-decoration:underline}
   .nav-blog-dropdown{left:5vw;right:5vw;top:100%;min-width:0;max-width:none}
   .nav-links .nav-blog-dropdown a{min-height:44px}
 }
+
+/* All top-level labels share one baseline, including the Blog disclosure. */
+.nav-links{align-items:center}
+.nav-links > li{display:flex;align-items:center}
+.nav-links > li > a{display:flex;align-items:center;box-sizing:border-box;min-height:34px;line-height:1.2;white-space:nowrap}
+.nav-blog-menu summary{box-sizing:border-box}
+@media(max-width:900px){
+  .nav-links > li > a{min-height:44px}
+}
