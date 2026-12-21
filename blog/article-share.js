@@ -67,7 +67,7 @@
   function alignBookPanels() {
     document.querySelectorAll('.reading').forEach(reading => {
       const article = reading.querySelector(':scope > article');
-      const guide = reading.querySelector(':scope > .guide');
+      const guide = reading.querySelector(':scope > .guide-stack');
       const leadImage = article?.querySelector(':scope > figure img');
       if (!guide || !leadImage) return;
 
@@ -79,6 +79,7 @@
 
       let lastOffset = -1;
       function align() {
+        guide.style.setProperty('--guide-stack-height', guide.getBoundingClientRect().height + 'px');
         const offset = Math.max(0, leadImage.getBoundingClientRect().top -
           reading.getBoundingClientRect().top);
         if (offset === lastOffset) return;
@@ -90,6 +91,7 @@
       if (typeof ResizeObserver !== 'undefined') {
         const observer = new ResizeObserver(align);
         observer.observe(article);
+        observer.observe(guide);
         // Header wrapping can move the lead image without changing its size.
         for (const child of article.children) {
           observer.observe(child);
@@ -103,3 +105,14 @@
     document.addEventListener('DOMContentLoaded', alignBookPanels, { once: true });
   } else alignBookPanels();
 })();
+
+/* Measure sidebar CTA clicks without relying only on internal campaign tags. */
+document.addEventListener('click', e => {
+  const link = e.target.closest?.('[data-checklist-sidebar]');
+  if (!link) return;
+  try {
+    if (localStorage.getItem('pyf_analytics_consent_v1') !== 'yes' || window['ga-disable-G-7FTWVNYVLG'] || typeof window.gtag !== 'function') return;
+    const article = new URL(link.href).searchParams.get('utm_content') || location.pathname.split('/').pop().replace(/\.html$/, '');
+    window.gtag('event','checklist_sidebar_click',{cta_location:'blog_sidebar',source_article:article,transport_type:'beacon'});
+  } catch (_) {}
+}, true);

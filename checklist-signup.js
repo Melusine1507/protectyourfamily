@@ -8,11 +8,13 @@
   if (!form || !status || !downloads) return;
   const button = form.querySelector('button[type=submit]');
   let pending = false;
+  const campaign = new URLSearchParams(location.search);
+  const sidebarAttribution = campaign.get('utm_source') === 'blog_sidebar' && campaign.get('utm_campaign') === 'free_checklists' && /^[a-z0-9-]{1,100}$/.test(campaign.get('utm_content') || '') ? {cta_location:'blog_sidebar',source_article:campaign.get('utm_content')} : {};
   function track(name, params) {
     try {
       if (localStorage.getItem('pyf_analytics_consent_v1') === 'yes' &&
           !window['ga-disable-G-7FTWVNYVLG'] && typeof window.gtag === 'function') {
-        window.gtag('event', name, Object.assign({transport_type:'beacon'}, params || {}));
+        window.gtag('event', name, Object.assign({transport_type:'beacon'}, sidebarAttribution, params || {}));
       }
     } catch (_) {}
   }

@@ -12,9 +12,9 @@ body { overflow-x:clip }
 @media screen and (min-width:901px) {
   .guide-rail { display:block; align-self:stretch; min-width:0; padding-top:var(--lead-image-offset,0px) }
 }
-@media(min-width:901px) and (min-height:680px) { .guide { position:sticky; top:88px } }
+@media(min-width:901px) and (min-height:680px) { .guide-stack { position:sticky; top:min(88px,calc(100vh - var(--guide-stack-height,0px) - 16px)) } }
 @media(max-width:900px) { .reading { grid-template-columns:minmax(0,1fr); max-width:760px } .guide { width:min(100%,365px); margin:auto } .guide img { width:115px } }
-@media print { .guide { display:none } .reading { display:block } }
+@media print { .guide, .guide-stack { display:none } .reading { display:block } }
 
 .article-share { display:flex; flex-wrap:wrap; align-items:center; min-width:0; max-width:100%; gap:6px 10px; margin:0 0 18px; font: .82rem/1.5 Arial,sans-serif; color:var(--muted) }
 .article-share a,.article-share button { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--warm-d); border-radius:4px; padding:5px 8px; color:var(--navy); background:transparent; font:inherit; cursor:pointer; text-decoration:none!important }
@@ -28,3 +28,13 @@ body { overflow-x:clip }
   .article-share a,.article-share button { width:100%; min-width:0; min-height:44px; box-sizing:border-box; justify-content:center; padding:8px 4px; text-align:center; white-space:normal; overflow-wrap:anywhere }
 }
 @media print { .article-share { display:none } }
+
+/* The checklist is a secondary action, below the book. */
+.guide-stack { min-width:0; display:grid; gap:18px; }
+.checklist-sidebar { border:1px solid var(--warm-d); border-radius:6px; background:white; padding:18px 16px; color:var(--navy); text-align:center; line-height:1.5; }
+.checklist-sidebar h2 { font-size:1.07rem; line-height:1.25; margin:0 0 8px; }
+.checklist-sidebar p { font-size:.9rem; margin:0 0 12px; }
+.checklist-sidebar-button { display:block; border:1px solid var(--navy); border-radius:4px; padding:10px 9px; color:var(--navy); background:white; text-decoration:none; font:600 .88rem/1.4 Arial,sans-serif; }
+.checklist-sidebar-button:hover,.checklist-sidebar-button:focus-visible { background:var(--warm); color:var(--navy); }
+@media(max-width:900px) { .guide-stack { width:min(100%,365px); margin:auto } .guide-stack .guide { width:100%; box-sizing:border-box } }
+@media print { .guide-stack { display:none } }
