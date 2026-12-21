@@ -36,3 +36,35 @@
   window.addEventListener('load', queueMenuUpdate);
   updateMenu();
 })();
+
+/* A native disclosure works with touch and keyboard even without JavaScript. */
+(function () {
+  var container = document.querySelector('.nav-blog');
+  if (!container) return;
+  var menu = container.querySelector('.nav-blog-menu');
+  var toggle = menu && menu.querySelector('summary');
+  if (!menu || !toggle) return;
+  var desktopHover = window.matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
+  container.addEventListener('pointerenter', function (event) {
+    if (desktopHover.matches && event.pointerType === 'mouse') menu.open = true;
+  });
+  container.addEventListener('pointerleave', function (event) {
+    if (desktopHover.matches && event.pointerType === 'mouse' && !container.contains(document.activeElement)) menu.open = false;
+  });
+  container.addEventListener('focusout', function (event) {
+    if (!container.contains(event.relatedTarget)) menu.open = false;
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (menu.open && !container.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      if (container.contains(document.activeElement)) toggle.focus();
+    }
+  });
+  menu.addEventListener('toggle', function () {
+    toggle.setAttribute('aria-label',menu.open ? 'Hide blog categories' : 'Show blog categories');
+    toggle.title = menu.open ? 'Hide blog categories' : 'Show blog categories';
+  });
+})();

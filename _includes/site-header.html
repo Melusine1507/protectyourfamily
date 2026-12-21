@@ -9,7 +9,17 @@
       <li><a href="{{ home_prefix }}#why">Why This Book</a></li>
       <li><a href="{{ home_prefix }}#get-book">Get the Book</a></li>
       
-      <li><a href="/blog/index.html"{% if page.pyf_section == 'blog' %} aria-current="{{ page.pyf_blog_current }}"{% endif %}>Blog</a></li>
+      <li class="nav-blog">
+        <a class="nav-blog-link" href="/blog/index.html"{% if page.pyf_section == 'blog' %} aria-current="{{ page.pyf_blog_current }}"{% endif %}>Blog</a>
+        <details class="nav-blog-menu">
+          <summary aria-label="Show blog categories" title="Show blog categories"><span class="nav-chevron" aria-hidden="true"></span></summary>
+          <ul class="nav-blog-dropdown">
+            <li><a href="/blog/government-advisories.html"{% if page.url == '/blog/government-advisories.html' %} aria-current="page"{% endif %}>Government Preparedness Advisories</a></li>
+            <li><a href="/blog/cyberattack-consequences.html"{% if page.url == '/blog/cyberattack-consequences.html' %} aria-current="page"{% endif %}>Cyberattacks – Real-World Consequences</a></li>
+            <li><a href="/blog/practical-preparedness.html"{% if page.url == '/blog/practical-preparedness.html' %} aria-current="page"{% endif %}>Practical Preparedness Advice</a></li>
+          </ul>
+        </details>
+      </li>
       <li><a href="{{ home_prefix }}#about">About</a></li>
       <li><a href="{{ home_prefix }}#newsletter">Updates</a></li>
 

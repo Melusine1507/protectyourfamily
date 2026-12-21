@@ -24,3 +24,28 @@ footer a:hover{text-decoration:underline}
   .nav-inner{justify-content:center;text-align:center}
   .nav-links{justify-content:center}
 }
+
+/* Blog category disclosure – shared across the site */
+.nav-blog{display:flex;align-items:center;position:relative}
+.nav-links .nav-blog-link{padding-right:4px}
+.nav-blog-menu{display:flex;align-items:center}
+.nav-blog-menu summary{display:flex;align-items:center;justify-content:center;width:28px;min-height:34px;color:rgba(255,255,255,.75);cursor:pointer;border-radius:3px;list-style:none}
+.nav-blog-menu summary::-webkit-details-marker{display:none}
+.nav-blog-menu summary::marker{content:""}
+.nav-blog-menu summary:hover,.nav-blog-menu summary:focus-visible,.nav-blog-menu[open] summary,.nav-blog-link[aria-current]+.nav-blog-menu summary{color:var(--gold)}
+.nav-blog-menu summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav-chevron{width:7px;height:7px;transform:rotate(45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;margin-top:-4px}
+.nav-blog-menu[open] .nav-chevron{transform:rotate(225deg);margin-top:3px}
+.nav-blog-dropdown{display:none;position:absolute;top:100%;left:0;z-index:200;min-width:280px;max-width:calc(100vw - 24px);background:var(--navy-d);border-top:2px solid var(--gold);border-radius:0 0 5px 5px;box-shadow:0 8px 18px rgba(0,0,0,.25);padding:5px 0;list-style:none;margin:0;text-align:left}
+.nav-blog-menu[open] .nav-blog-dropdown{display:block}
+.nav-blog-dropdown li+li{border-top:1px solid rgba(255,255,255,.12)}
+.nav-links .nav-blog-dropdown a{display:block;padding:12px 15px;line-height:1.35;letter-spacing:.04em;text-transform:none;font-size:.95rem;color:#fff;border-radius:0;white-space:normal}
+.nav-links .nav-blog-dropdown a:hover,.nav-links .nav-blog-dropdown a:focus-visible,.nav-links .nav-blog-dropdown a[aria-current]{color:var(--gold);background:rgba(255,255,255,.06)}
+@media(max-width:900px){
+  .nav-inner{position:relative}
+  .nav-blog{position:static}
+  .nav-blog-menu summary{width:40px;min-height:44px}
+  .nav-links .nav-blog-link{display:flex;align-items:center;min-height:44px;padding-right:2px}
+  .nav-blog-dropdown{left:5vw;right:5vw;top:100%;min-width:0;max-width:none}
+  .nav-links .nav-blog-dropdown a{min-height:44px}
+}
