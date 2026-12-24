@@ -1,0 +1,48 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1A3A5C;--navy-d:#0d2236;--red:#C0392B;--cream:#F7F3EE;--warm:#EDE5D8;--warm-d:#E0D4C0;--gold:#C8972A;--gold-l:#E8B84B;--text:#2C2C2C;--muted:#606976;--white:#fff;--r:5px}
+html{scroll-behavior:smooth}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--text);line-height:1.65}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.22}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.resources-main{max-width:1200px;margin:0 auto;padding:44px 5vw 64px}
+.page-intro{max-width:760px;margin:0 auto 28px;text-align:center}
+.page-intro h1{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:12px}
+.page-intro p{font-size:1.05rem;color:var(--muted)}
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.resource{scroll-margin-top:130px;min-width:0;background:#fff;border:1px solid var(--warm-d);border-top:4px solid var(--gold);border-radius:var(--r);overflow:hidden;box-shadow:0 3px 16px rgba(26,58,92,.07)}
+.resource-heading{padding:24px 26px 16px;min-height:150px}
+.resource-heading h2{font-size:clamp(1.35rem,2.4vw,1.9rem);max-width:22ch;margin-bottom:10px}
+.resource-heading p{color:var(--muted);font-size:1rem}
+.preview{padding:17px 22px;background:var(--warm);border-top:1px solid #e8dfd1;border-bottom:1px solid #e8dfd1}
+.preview a{display:block;width:min(100%,340px);margin:auto;box-shadow:0 3px 16px rgba(26,58,92,.17);transition:box-shadow .15s}
+.preview a:hover{box-shadow:0 5px 19px rgba(26,58,92,.26)}
+.preview img{display:block;width:100%;height:auto}
+.resource-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px 26px}
+.download-button,.newsletter-button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:11px 20px;border-radius:4px;background:var(--red);color:#fff;font-family:'Barlow Condensed',Arial,sans-serif;font-size:1.12rem;font-weight:700;letter-spacing:.025em;text-align:center;line-height:1.2}
+.download-button:hover,.newsletter-button:hover{background:#9d2d23;text-decoration:none}
+.view-link{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:600;font-size:1.06rem;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.file-meta{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.read-checklist{border-top:1px solid var(--warm-d)}
+.read-checklist summary{cursor:pointer;padding:17px 26px;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:600;font-size:1.1rem;color:var(--navy)}
+.read-checklist summary:hover{background:var(--cream)}
+.checklist-text{padding:0 26px 26px}
+.checklist-text section{margin-top:20px}
+.checklist-text h3{font-size:1.15rem;margin-bottom:9px}
+.checklist-text ul{padding-left:21px}
+.checklist-text li{padding-left:2px;margin:5px 0}
+.source-note{margin-top:15px;font-size:.88rem;color:var(--muted)}
+.source-note a{text-decoration:underline;text-underline-offset:2px}
+.related{margin-top:42px;border-top:1px solid var(--warm-d);padding:25px 0 28px}
+.related h2,.optional-newsletter h2{font-size:1.5rem;margin-bottom:12px}
+.related-links{display:grid;gap:8px}
+.related-links a{font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.optional-newsletter{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--navy);padding:28px 30px;border-radius:var(--r);color:#fff}
+.optional-newsletter h2{color:#fff;margin-bottom:5px}
+.optional-newsletter p{color:#e8e8e8}
+.newsletter-button{flex-shrink:0;background:var(--gold-l);color:var(--navy-d)}
+.newsletter-button:hover{background:#f4c75f}
+@media(max-width:740px){.resources-main{padding:30px 5vw 44px}.page-intro{margin-bottom:22px}.resource-grid{grid-template-columns:1fr;gap:24px}.resource-heading{min-height:0;padding:22px 20px 15px}.resource-actions{padding:18px 20px}.preview{padding:16px}.preview a{width:min(100%,350px)}.read-checklist summary{padding:17px 20px}.checklist-text{padding:0 20px 22px}.optional-newsletter{align-items:flex-start;flex-direction:column;padding:23px 20px;gap:16px}.newsletter-button{width:100%}}
+@media(max-width:375px){.download-button{width:100%}.resource-actions{justify-content:center}.file-meta{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview a{transition:none}}

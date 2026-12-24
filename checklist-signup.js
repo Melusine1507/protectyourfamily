@@ -1,11 +1,10 @@
-/* Newsletter lead magnet. The Mailchimp embedded-form JSONP response
+/* Optional newsletter signup. The Mailchimp embedded-form JSONP response
  * acknowledges a submission, not necessarily a confirmed double opt-in. */
 (function () {
   'use strict';
   const form = document.getElementById('checklist-signup');
   const status = document.getElementById('checklist-status');
-  const downloads = document.getElementById('checklist-downloads');
-  if (!form || !status || !downloads) return;
+  if (!form || !status) return;
   const button = form.querySelector('button[type=submit]');
   let pending = false;
   const campaign = new URLSearchParams(location.search);
@@ -18,11 +17,9 @@
       }
     } catch (_) {}
   }
-  function unlock() {
-    downloads.hidden = false;
-    status.textContent = 'Your request was accepted. Your checklists are below. If Mailchimp asks you to confirm your subscription, check your inbox.';
+  function thankSubscriber() {
+    status.textContent = 'Your newsletter request was accepted. If Mailchimp asks you to confirm your subscription, check your inbox.';
     form.reset();
-    downloads.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -43,7 +40,7 @@
       finished = true;
       clearTimeout(timer);
       script.remove();
-      // Accommodate a delayed network response without granting access.
+      // Accommodate a delayed network response.
       window[callback] = function(){};
       setTimeout(function(){ delete window[callback]; },60000);
       pending = false;
@@ -55,10 +52,9 @@
       if (!finish()) return;
       if (response && response.result === 'success') {
         track('newsletter_signup_accepted');
-        unlock();
+        thankSubscriber();
       } else if (response && /already subscribed/i.test(String(response.msg || ''))) {
-        downloads.hidden = false;
-        status.textContent = 'This address is already subscribed. Your checklists are below.';
+        status.textContent = 'This address is already subscribed to our newsletter.';
       } else {
         status.textContent = 'Your request could not be accepted. Check your email address and try again.';
       }
@@ -67,9 +63,5 @@
     timer = setTimeout(function(){finish('The newsletter service took too long to respond. Please try again.');},15000);
     script.src = endpoint.toString();
     document.head.appendChild(script);
-  });
-  downloads.addEventListener('click', function(event) {
-    const link = event.target.closest('a[data-checklist]');
-    if (link && !downloads.hidden) track('checklist_download',{checklist_type:link.dataset.checklist});
   });
 })();

@@ -1,7 +1,7 @@
-{% assign home_prefix = '' %}{% if page.pyf_section == 'blog' %}{% assign home_prefix = '/' %}{% endif %}
+{% assign home_prefix = '' %}{% unless page.pyf_section == 'home' %}{% assign home_prefix = '/' %}{% endunless %}
 <nav>
   <div class="nav-inner">
-    <a href="{% if page.pyf_section == 'blog' %}/{% else %}#{% endif %}" class="nav-brand">
+    <a href="{% if page.pyf_section == 'home' %}#{% else %}/{% endif %}" class="nav-brand">
       <span class="brand-main">Protect Your Family</span>
       <span class="brand-sub">The Practical Home Preparedness Guide</span>
     </a>
@@ -20,6 +20,7 @@
           </ul>
         </details>
       </li>
+      <li><a href="/downloads/"{% if page.pyf_section == 'downloads' %} aria-current="page"{% endif %}>Downloads</a></li>
       <li><a href="{{ home_prefix }}#about">About</a></li>
       <li><a href="{{ home_prefix }}#newsletter">Updates</a></li>
 

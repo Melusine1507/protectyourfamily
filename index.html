@@ -190,10 +190,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .checklist-note a{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 #newsletter #checklist-status{color:#fff;font-size:.9rem;margin:15px auto 0;max-width:560px}
 #newsletter #checklist-status:empty{display:none}
-.checklist-downloads{margin:24px auto 0;max-width:580px;text-align:left;padding:20px;border:1px solid rgba(255,255,255,.25);border-radius:var(--r);background:rgba(255,255,255,.06)}
-.checklist-downloads h3{color:#fff;font-family:'Playfair Display',serif;font-size:1.16rem;margin-bottom:10px}
-.checklist-downloads a{display:block;color:var(--gold-l);padding:9px 0;text-decoration:underline;text-underline-offset:3px}
-.checklist-downloads p{color:rgba(255,255,255,.8);font-size:.85rem}
 #newsletter .nl-privacy{color:rgba(255,255,255,.7)}
 .nl-privacy a{color:var(--gold-l);text-decoration:underline}
 .nl-form button:disabled{opacity:.7;cursor:wait}
@@ -299,7 +295,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="section-wrap">
     <div><h2 id="checklist-note-title">Free household preparedness checklists</h2>
       <p>Two printable checklists to assess your readiness for 72 hours and seven days.</p></div>
-    <a href="#newsletter">Get the free checklists &rarr;</a>
+    <a href="/downloads/">View and download both checklists &rarr;</a>
   </div>
 </section>
 
@@ -332,22 +328,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="section-wrap">
     <div class="section-label">Stay Informed</div>
     <h2 class="section-title">New Threats. New Preparations.<br>Free Updates.</h2>
-    <p class="section-body">Subscribe for updates on household preparedness and infrastructure disruptions, and receive our free 72-hour and seven-day printable checklists.</p>
+    <p class="section-body">Subscribe for updates on household preparedness, infrastructure disruptions and new reports.</p>
     <form id="checklist-signup" class="nl-form" aria-describedby="checklist-consent" action="https://protectyourfamilyguide.us2.list-manage.com/subscribe/post?u=8a0d7fffd7641b157b106f2b4&id=0a7e28a944&f_id=004b0ce0f0" method="post" target="_blank">
       <input type="email" name="EMAIL" aria-label="Email address" placeholder="Your email address" required>
       <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_8a0d7fffd7641b157b106f2b4_0a7e28a944" tabindex="-1" value="">
       </div>      
-      <button type="submit">Subscribe &amp; get checklists</button>
+      <button type="submit">Subscribe Free</button>
     </form>
     <p class="nl-privacy" id="checklist-consent">By submitting your email, you agree to receive the Protect Your Family newsletter via Mailchimp. Unsubscribe at any time. <a href="https://www.intuit.com/privacy/statement/" target="_blank" rel="noopener">Mailchimp privacy information</a>.</p>
     <p id="checklist-status" role="status" aria-live="polite"></p>
-    <div class="checklist-downloads" id="checklist-downloads" hidden>
-      <h3>Your free preparedness checklists</h3>
-      <a href="/checklists/72-hour-household-preparedness-checklist.pdf" download data-checklist="72_hour">Download the 72-hour checklist (PDF)</a>
-      <a href="/checklists/7-day-household-preparedness-checklist.pdf" download data-checklist="7_day">Download the seven-day checklist (PDF)</a>
-      <p>Print both and keep them somewhere accessible during an outage.</p>
-    </div>
-    <noscript><p class="nl-privacy">Enable JavaScript to receive your checklist downloads here after signup.</p></noscript>
+    <p class="nl-privacy" style="margin-top:14px">Looking for the printable checklists? <a href="/downloads/" style="color:var(--gold-l);text-decoration:underline">View and download them free, without signing up.</a></p>
+    <noscript><p class="nl-privacy">The newsletter form opens in Mailchimp when JavaScript is disabled. Checklists are always available on the Downloads page.</p></noscript>
   </div>
 </section>
 
@@ -371,6 +362,6 @@ reveals.forEach(function(el) { observer.observe(el); });
 }
 </script>
 
-<script defer src="/checklist-signup.js?v=2"></script>
+<script defer src="/checklist-signup.js?v=3"></script>
 </body>
 </html>
