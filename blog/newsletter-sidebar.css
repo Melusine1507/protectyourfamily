@@ -1,0 +1,51 @@
+/* Article newsletter signup, above the existing book and checklist cards. */
+.newsletter-sidebar {
+  min-width: 0;
+  background: var(--navy);
+  color: #fff;
+  border-top: 4px solid var(--gold);
+  border-radius: 6px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  line-height: 1.5;
+}
+.newsletter-sidebar h2 {
+  color: #fff;
+  font-size: 1.22rem;
+  line-height: 1.25;
+  margin: 0 0 9px;
+}
+.newsletter-sidebar p { font-size: .93rem; margin: 0 0 12px; }
+.newsletter-sidebar-form { display: grid; gap: 8px; position: relative; min-width: 0; }
+.newsletter-sidebar-form input[type=email] {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 9px;
+  border: 1px solid var(--warm-d);
+  border-radius: 4px;
+  color: var(--navy-d);
+  background: #fff;
+  font: 1rem/1.3 Arial, sans-serif;
+}
+.newsletter-sidebar-form button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--navy-d);
+  font: 700 1rem/1.35 'Barlow Condensed', Arial, sans-serif;
+  cursor: pointer;
+}
+.newsletter-sidebar-form button:hover { background: var(--gold-l); }
+.newsletter-sidebar-form button:disabled { opacity: .7; cursor: wait; }
+.newsletter-sidebar-form input:focus-visible,
+.newsletter-sidebar-form button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.newsletter-sidebar-honeypot { position: absolute; width: 1px; height: 1px; left: -5000px; overflow: hidden; }
+.newsletter-sidebar .newsletter-sidebar-consent { color: #e0e7ef; font-size: .78rem; margin: 10px 0 0; }
+.newsletter-sidebar .newsletter-sidebar-status { color: #fff; font-size: .85rem; margin: 10px 0 0; overflow-wrap: anywhere; }
+.newsletter-sidebar-status:empty { display: none; }

@@ -1,2 +1,6 @@
 <link rel="stylesheet" href="/site-chrome.css?v=4">
 <script defer src="/site-navigation.js?v=3"></script>
+{% if page.pyf_section == 'blog' and page.pyf_blog_current == 'location' %}
+<link rel="stylesheet" href="/blog/newsletter-sidebar.css?v=1">
+<script defer src="/checklist-signup.js?v=3"></script>
+{% endif %}
