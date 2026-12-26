@@ -46,3 +46,18 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 @media(max-width:740px){.resources-main{padding:30px 5vw 44px}.page-intro{margin-bottom:22px}.resource-grid{grid-template-columns:1fr;gap:24px}.resource-heading{min-height:0;padding:22px 20px 15px}.resource-actions{padding:18px 20px}.preview{padding:16px}.preview a{width:min(100%,350px)}.read-checklist summary{padding:17px 20px}.checklist-text{padding:0 20px 22px}.optional-newsletter{align-items:flex-start;flex-direction:column;padding:23px 20px;gap:16px}.newsletter-button{width:100%}}
 @media(max-width:375px){.download-button{width:100%}.resource-actions{justify-content:center}.file-meta{text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview a{transition:none}}
+
+/* Individual checklist pages and scalable resource cards */
+.resource-heading h2 a{color:inherit}
+.checklist-card-link{padding:18px 26px;border-top:1px solid var(--warm-d)}
+.checklist-card-link .file-meta{margin-top:6px}
+.resource-breadcrumb{margin-bottom:20px;color:var(--muted);font-size:.9rem}
+.resource-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.checklist-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:start}
+.checklist-aside{background:var(--cream);border-right:1px solid var(--warm-d)}
+.checklist-aside .preview{border-top:0}
+.checklist-aside .resource-actions{padding:20px}
+.checklist-share{padding:0 20px 20px}
+.checklist-detail .checklist-text{padding:10px 30px 30px}
+.checklist-detail .checklist-text h2{font-size:1.3rem;margin-bottom:9px}
+@media(max-width:740px){.checklist-detail{grid-template-columns:1fr}.checklist-aside{border-right:0;border-bottom:1px solid var(--warm-d)}.checklist-detail .checklist-text{padding:0 20px 22px}.checklist-card-link{padding:16px 20px}}
