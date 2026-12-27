@@ -1,3 +1,16 @@
+/* Keep anchor destinations clear of the actual mobile header height. */
+(function () {
+  var nav = document.querySelector('nav');
+  if (!nav) return;
+  function updateNavHeight() {
+    document.documentElement.style.setProperty('--pyf-nav-height', nav.offsetHeight + 'px');
+  }
+  updateNavHeight();
+  window.addEventListener('resize', updateNavHeight);
+  window.addEventListener('load', updateNavHeight);
+  if ('ResizeObserver' in window) new ResizeObserver(updateNavHeight).observe(nav);
+})();
+
 (function () {
   // Highlight only the visible homepage section.
   var menuLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));

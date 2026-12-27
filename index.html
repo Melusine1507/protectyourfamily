@@ -194,6 +194,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .nl-privacy a{color:var(--gold-l);text-decoration:underline}
 .nl-form button:disabled{opacity:.7;cursor:wait}
 @media(max-width:480px){.checklist-note{padding:18px 5vw}.checklist-note .section-wrap{align-items:start}}
+/* Book overview and mobile incident slider */
+.book-format-heading{font-family:'Playfair Display',serif;font-weight:700;font-size:1.45rem;color:#fff;line-height:1.25;margin:26px 0 10px}
+.incident-pagination,.incident-swipe-hint{display:none}
+@media screen and (max-width:900px){
+  #why .why-intro{margin-bottom:26px}
+  #why .why-pairs{display:flex;gap:14px;max-width:100%;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;overscroll-behavior-x:contain}
+  #why .why-pairs::after{content:'';flex:0 0 20px}
+  #why .why-pair{flex:0 0 calc(100% - 34px);min-width:0;scroll-snap-align:start}
+  #why .why-pair:hover{transform:none;box-shadow:var(--shadow-sm)}
+  #why .pair-threat,#why .pair-solution{padding:16px}
+  #why .pair-threat-text,#why .pair-solution-text{font-size:.92rem}
+  #why .why-pairs:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .incident-pagination:not([hidden]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0;margin:2px auto 0}
+  .incident-pagination button{appearance:none;background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer;border-radius:4px}
+  .incident-pagination button::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--warm-d);border:1px solid var(--muted)}
+  .incident-pagination button[aria-current="true"]::before{background:var(--navy);border-color:var(--navy)}
+  .incident-swipe-hint{display:block;text-align:center;font-size:.84rem;color:var(--muted);margin:0 auto}
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <script defer src="/analytics-consent.js?v=4"></script>
@@ -216,7 +234,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <p class="hero-desc">Power cuts, dry taps, internet outages and unavailable ATMs can disrupt everyday life. Whether caused by cyberattacks, severe weather or other emergencies, prepare your household with affordable, practical steps.</p>
     <div class="hero-ctas">
       <a href="https://www.amazon.com/dp/B0HCGXSVR7" class="btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>
-      <a href="#why" class="btn-secondary">Explore the Guide</a>
+      <a href="#get-book" class="btn-secondary">Explore the Guide</a>
     </div>
     <p class="hero-ku">Available on Kindle Unlimited</p>
   </div>
@@ -239,7 +257,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <h2 class="section-title">Six Recent Cyberattacks.<br>One Practical Plan.</h2>
       <p class="section-body">These six recent attacks show how disruptions to essential services affect everyday life. Each example links to a documented incident and practical steps you can take at home. Explore more <a href="blog/cyberattack-consequences.html">real-world consequences</a> and <a href="blog/practical-preparedness.html">household preparedness guides</a>.</p>
     </div>
-    <div class="why-pairs">
+    <div class="why-pairs" id="recent-incidents" role="region" aria-label="Recent cyberattack examples">
       {% assign recent_threats = site.pages | where: "pyf_home_threat", true | sort: "pyf_threat_date" | reverse %}
       {% for threat in recent_threats limit:6 %}
       <div class="why-pair reveal">
@@ -258,13 +276,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
       {% endfor %}
     </div>
+    <div class="incident-pagination" role="group" aria-label="Choose a cyberattack example" hidden></div>
+    <p class="incident-swipe-hint">Swipe to see more examples.</p>
   </div>
 </section>
 
 <section id="get-book">
   <div class="section-wrap">
     <div class="section-label">Get the Book</div>
-    <h2 class="section-title">Choose Your Format</h2>
+    <h2 class="section-title">Inside the Guide</h2>
+    <p class="section-body">Protect Your Family provides practical, affordable steps to prepare your household for power cuts, water shortages, interruptions to communications, payment outages and other disruptions to essential services.</p>
+    <h3 class="book-format-heading">Choose Your Format</h3>
     <p class="section-body">Read the guide on Kindle or keep a softcover or hardcover copy handy during power cuts. All three editions are available on Amazon. Prices in USD.</p>
     <div class="book-options">
       <div class="book-option featured reveal">
@@ -362,6 +384,7 @@ reveals.forEach(function(el) { observer.observe(el); });
 }
 </script>
 
+<script defer src="/home-incidents.js?v=1"></script>
 <script defer src="/checklist-signup.js?v=3"></script>
 </body>
 </html>
