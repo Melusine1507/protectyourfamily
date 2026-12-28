@@ -1,3 +1,7 @@
 Shared site chrome
 
 All pages use Jekyll front matter and the site-chrome-head, site-header and site-footer includes. To change menu labels or links, edit site-header.html only. To change the footer, edit site-footer.html only. Shared styles live in /site-chrome.css and homepage active section detection lives in /site-navigation.js. New blog articles should set pyf_section: blog and pyf_blog_current: location in their front matter and retain the includes. The blog listing uses pyf_blog_current: page. GitHub Pages renders these includes at build time.
+
+Editorial headline guidance
+
+Lead with the specific real-life consequence when possible. Vary sentence openings, retain relevant cyberattack or cyber incident terms and incident-specific keywords, and keep claims consistent with verified evidence. Avoid repetitive headlines beginning with “Cyberattack Disrupts”. Keep published article URLs and canonical tags unchanged when revising titles; update page headings, SEO and social metadata, social sharing images, blog listings, homepage threat-title fields and matching internal link text together. Use a new sharing-image filename to avoid serving outdated headline artwork from caches.
