@@ -5,3 +5,7 @@ All pages use Jekyll front matter and the site-chrome-head, site-header and site
 Editorial headline guidance
 
 Lead with the specific real-life consequence when possible. Vary sentence openings, retain relevant cyberattack or cyber incident terms and incident-specific keywords, and keep claims consistent with verified evidence. Avoid repetitive headlines beginning with “Cyberattack Disrupts”. Keep published article URLs and canonical tags unchanged when revising titles; update page headings, SEO and social metadata, social sharing images, blog listings, homepage threat-title fields and matching internal link text together. Use a new sharing-image filename to avoid serving outdated headline artwork from caches.
+
+Government advisory update policy
+
+Move a government advisory to the top of its category only when a substantive new development warrants an update. Retain the original advisory date, publication date, canonical URL, and article slug; show the actual Last updated date on both the card and article and set BlogPosting.dateModified and sitemap lastmod. Do not reorder for minor corrections or SEO changes. Distinguish a new official advisory from a later report about an existing one. Incident reports remain ordered by incident or first documented date.
