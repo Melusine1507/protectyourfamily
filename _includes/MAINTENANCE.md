@@ -4,7 +4,7 @@ All pages use Jekyll front matter and the site-chrome-head, site-header and site
 
 Editorial headline guidance
 
-Lead with the specific real-life consequence when possible. Vary sentence openings, retain relevant cyberattack or cyber incident terms and incident-specific keywords, and keep claims consistent with verified evidence. Avoid repetitive headlines beginning with “Cyberattack Disrupts”. Keep published article URLs and canonical tags unchanged when revising titles; update page headings, SEO and social metadata, social sharing images, blog listings, homepage threat-title fields and matching internal link text together. Use a new sharing-image filename to avoid serving outdated headline artwork from caches.
+Lead with the specific real-life consequence when possible. Vary sentence openings, retain relevant cyberattack or cyber incident terms and incident-specific keywords, and keep claims consistent with verified evidence. Avoid repetitive headlines beginning with “Cyberattack Disrupts”, and never begin an editorial headline with “When”. Review the current week’s headlines before publishing: avoid repeating openings, verbs, or headline templates within the same week. Keep published article URLs and canonical tags unchanged when revising titles; update page headings, SEO and social metadata, social sharing images, blog listings, homepage threat-title fields and matching internal link text together. Use a new sharing-image filename to avoid serving outdated headline artwork from caches.
 
 Government advisory update policy
 
