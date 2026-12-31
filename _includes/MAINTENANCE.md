@@ -9,3 +9,7 @@ Lead with the specific real-life consequence when possible. Vary sentence openin
 Government advisory update policy
 
 Move a government advisory to the top of its category only when a substantive new development warrants an update. Retain the original advisory date, publication date, canonical URL, and article slug; show the actual Last updated date on both the card and article and set BlogPosting.dateModified and sitemap lastmod. Do not reorder for minor corrections or SEO changes. Distinguish a new official advisory from a later report about an existing one. Incident reports remain ordered by incident or first documented date.
+
+Editorial illustration guidance
+
+Match the documented location, season and socioeconomic context of each incident. For welfare, unemployment or other vulnerable household segments, choose plausible modest housing, ordinary furnishings, practical clothing and realistic neighborhoods or public-service settings; avoid affluent settings that conflict with the specific story, while recognizing that income loss can affect any household. Depict people with dignity, without exaggerated deprivation or class stereotypes. Use distinct branded editorial illustrations and identify them as illustrative rather than documentary photographs.
