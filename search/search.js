@@ -35,9 +35,10 @@
   }
   function excerpt(doc, terms) {
     if (!terms.length || terms.every(t => words(doc.description).some(w => tokenMatches(t,w)))) return doc.description || doc.body.slice(0, 220);
-    const bodyWords = doc.body.split(/\s+/);
+    const editorialBody = doc.body.replace(/^.*?\bShare:\s*LinkedIn\s*Facebook\s*X\s*WhatsApp\s*Email\s*Copy link\s*/i, '');
+    const bodyWords = editorialBody.split(/\s+/);
     const first = bodyWords.findIndex(w => terms.some(t => words(w).some(token => tokenMatches(t,token))));
-    if (first < 0) return doc.description || doc.body.slice(0, 220);
+    if (first < 0) return doc.description || editorialBody.slice(0, 220);
     const start = Math.max(0, first - 10), end = Math.min(bodyWords.length, start + 35);
     return (start ? '…' : '') + bodyWords.slice(start,end).join(' ') + (end < bodyWords.length ? '…' : '');
   }
