@@ -1,0 +1,50 @@
+---
+layout: null
+pyf_section: search
+permalink: /search/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search | Protect Your Family Guide</title>
+<meta name="description" content="Find cyberattack reports, government advisories, practical preparedness guidance and checklists.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Barlow+Condensed:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/search/search.css">
+{% include site-chrome-head.html %}
+<script defer src="/search/search.js"></script>
+</head>
+<body>
+{% include site-header.html %}
+<main class="search-main">
+  <h1>Search Protect Your Family</h1>
+  <form id="search-form" class="search-form" role="search">
+    <label for="search-query">Search articles and resources</label>
+    <div class="search-input-row">
+      <input id="search-query" name="q" type="search" maxlength="150" placeholder="e.g. banking, unemployment benefits, water" autocomplete="off">
+      <button type="submit">Search</button>
+    </div>
+    <div class="search-filter-row">
+      <label for="search-category">Category</label>
+      <select id="search-category" name="category">
+        <option value="">All categories</option>
+        <option>Cyberattacks affecting everyday life</option>
+        <option>Government preparedness advisories</option>
+        <option>Practical preparedness advice</option>
+        <option>Preparedness checklists</option>
+        <option>Reports</option>
+      </select>
+    </div>
+  </form>
+  <p id="search-status" role="status" aria-live="polite">Loading search index…</p>
+  <ol id="search-results" class="search-results"></ol>
+  <button type="button" id="search-more" class="search-more" hidden>Show more results</button>
+  <noscript><p>Search requires JavaScript. Browse the <a href="/blog/index.html">blog</a> or <a href="/preparedness-checklists/">preparedness checklists</a> instead.</p></noscript>
+</main>
+{% include site-footer.html %}
+</body>
+</html>

@@ -13,3 +13,7 @@ Move a government advisory to the top of its category only when a substantive ne
 Editorial illustration guidance
 
 Match the documented location, season and socioeconomic context of each incident. For welfare, unemployment or other vulnerable household segments, choose plausible modest housing, ordinary furnishings, practical clothing and realistic neighborhoods or public-service settings; avoid affluent settings that conflict with the specific story, while recognizing that income loss can affect any household. Depict people with dignity, without exaggerated deprivation or class stereotypes. Use distinct branded editorial illustrations and identify them as illustrative rather than documentary photographs.
+
+Site search
+
+The /search/ page uses /search-index.json, rebuilt automatically by Jekyll on every GitHub Pages build. Blog articles are indexed from the first article body, using the existing category breadcrumb, title, description and date. Individual HTML checklists are also indexed. Maintain this structure in new articles. Use pyf_section: reports and an article element for future report pages. The search page is noindex; its results link to the canonical content pages. No external search provider or database is used.

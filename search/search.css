@@ -1,0 +1,29 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1A3A5C;--navy-d:#0d2236;--gold:#C8972A;--cream:#F7F3EE;--text:#2C2C2C;--red:#C0392B;--muted:#615F5C;--white:#fff}
+body{margin:0;background:var(--cream);color:var(--text);font-family:'Source Serif 4',Georgia,serif;line-height:1.6}
+a{color:var(--red)}
+.search-main{width:min(100%,900px);padding:clamp(24px,5vw,64px) clamp(16px,5vw,56px) 64px;margin:auto;min-height:65vh}
+.search-main h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.7rem);color:var(--navy);line-height:1.2;margin:0 0 24px}
+.search-form label{font-weight:600;color:var(--navy);display:block;margin-bottom:6px}
+.search-input-row{display:flex;gap:8px}
+.search-input-row input,.search-filter-row select{font:inherit;color:var(--text);background:white;border:1px solid #a79c8d;border-radius:5px;padding:11px 12px;min-width:0;max-width:100%}
+.search-input-row input{flex:1;width:100%;min-height:48px}
+.search-form button,.search-more{font:600 1rem 'Barlow Condensed',Arial,sans-serif;letter-spacing:.05em;color:white;background:var(--navy);border:0;border-radius:5px;padding:12px 22px;cursor:pointer;min-height:44px}
+.search-form button:hover,.search-more:hover{background:var(--navy-d)}
+.search-main :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.search-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.search-filter-row label{margin:0}
+.search-filter-row select{min-height:44px}
+#search-status{color:var(--muted);margin:26px 0 12px}
+.search-results{list-style:none;padding:0;margin:0}
+.search-results li{padding:20px 0;border-bottom:1px solid #ded6c9}
+.search-results li:first-child{border-top:1px solid #ded6c9}
+.search-meta{font-family:'Barlow Condensed',Arial,sans-serif;font-size:.95rem;font-weight:600;color:var(--muted);margin:0 0 5px}
+.search-results h2{margin:0 0 6px;font-family:'Playfair Display',Georgia,serif;font-size:1.28rem;line-height:1.4}
+.search-results h2 a{color:var(--navy);text-decoration:none}
+.search-results h2 a:hover{text-decoration:underline}
+.search-results p{margin:0}
+.search-results mark{background:#f0dc9f;color:inherit;border-radius:2px}
+.search-more{margin-top:24px}
+[hidden]{display:none!important}
+@media(max-width:480px){.search-input-row button{padding-inline:14px}.search-filter-row{display:block}.search-filter-row label{margin-bottom:6px}.search-filter-row select{width:100%}}

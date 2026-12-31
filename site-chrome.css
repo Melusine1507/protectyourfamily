@@ -105,3 +105,9 @@ footer a:hover{text-decoration:underline}
   .reading article{font-size:1rem}
   .blog-card{padding:20px}
 }
+
+/* Search link in the shared navigation */
+.nav-links > li > .nav-search-link{justify-content:center;min-width:44px;padding:8px 12px}
+.nav-search-icon{display:inline-block;position:relative;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;margin:0 4px 4px 0}
+.nav-search-icon::after{content:"";position:absolute;width:8px;height:2px;background:currentColor;bottom:-4px;right:-5px;transform:rotate(45deg);border-radius:1px}
+.nav-search-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

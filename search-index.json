@@ -1,0 +1,55 @@
+---
+layout: null
+permalink: /search-index.json
+---
+[
+{% assign comma = false %}
+{% for entry in site.pages %}
+  {% assign raw = entry.content %}
+  {% assign body = '' %}
+  {% assign category = '' %}
+  {% assign location = '' %}
+  {% if entry.pyf_section == 'blog' and raw contains '<article>' %}
+    {% assign body = raw | split: '<article>' | last | split: '</article>' | first %}
+    {% assign breadcrumb = body | split: '</p>' | first %}
+    {% if breadcrumb contains 'government-advisories.html' %}
+      {% assign category = 'Government preparedness advisories' %}
+    {% elsif breadcrumb contains 'practical-preparedness.html' %}
+      {% assign category = 'Practical preparedness advice' %}
+    {% elsif breadcrumb contains 'cyberattacks-affecting-daily-life.html' %}
+      {% assign category = 'Cyberattacks affecting everyday life' %}
+    {% else %}
+      {% assign category = 'Articles' %}
+    {% endif %}
+    {% unless category == 'Practical preparedness advice' %}
+      {% assign before_heading = body | split: '<h1' | first | split: '</p>' | last %}
+      {% assign location = entry.pyf_threat_location | default: before_heading | strip_html | strip %}
+    {% endunless %}
+  {% elsif entry.pyf_section == 'downloads' and raw contains 'individual-checklist' %}
+    {% assign body = raw | split: '<main' | last | split: '</main>' | first | prepend: '<main' %}
+    {% assign category = 'Preparedness checklists' %}
+  {% elsif entry.pyf_section == 'reports' and raw contains '<article>' %}
+    {% assign body = raw | split: '<article>' | last | split: '</article>' | first %}
+    {% assign category = 'Reports' %}
+  {% endif %}
+  {% if category != '' %}
+    {% assign title = raw | split: '<title>' | last | split: '</title>' | first | split: ' | Protect Your Family' | first | strip %}
+    {% assign desc = raw | split: 'name="description" content="' | last | split: '"' | first %}
+    {% assign date = '' %}
+    {% if raw contains 'property="article:published_time" content="' %}
+      {% assign date = raw | split: 'property="article:published_time" content="' | last | split: '"' | first %}
+    {% elsif body contains 'class="byline"' %}
+      {% assign byline = body | split: 'class="byline"' | last | split: '</p>' | first %}
+      {% if byline contains 'datetime="' %}
+        {% assign date_parts = byline | split: 'datetime="' %}
+        {% assign date = date_parts[1] | split: '"' | first %}
+      {% endif %}
+    {% endif %}
+    {% assign url = entry.url | replace: '/index.html', '/' %}
+    {% assign body = body | replace: '><', '> <' | strip_html | normalize_whitespace %}
+    {% if comma %},{% endif %}
+    {"url":{{ url | jsonify }},"title":{{ title | jsonify }},"category":{{ category | jsonify }},"date":{{ date | jsonify }},"location":{{ location | jsonify }},"description":{{ desc | jsonify }},"body":{{ body | jsonify }}}
+    {% assign comma = true %}
+  {% endif %}
+{% endfor %}
+]
